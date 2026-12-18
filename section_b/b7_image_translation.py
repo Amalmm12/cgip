@@ -1,27 +1,18 @@
-# B7. Image Translation
-# Aim: Translate an actual image horizontally and vertically.
-# Requirements: pillow, numpy, matplotlib (no OpenCV or SciPy)
-# Place image.jpg in the current working directory.
+"""B7. Translation"""
 
-from PIL import Image
+import cv2
+import numpy as np
 import matplotlib.pyplot as plt
 
-img = Image.open("image.jpg").convert("RGB")
-w, h = img.size
-tx = int(input("Enter tx: "))
-ty = int(input("Enter ty: "))
+img = cv2.imread('image.jpg', 0)
+if img is None:
+    raise FileNotFoundError('Check the path to image.jpg or supply a readable photo.')
 
-translated = img.transform(
-    (w, h),
-    Image.Transform.AFFINE,
-    (1, 0, -tx, 0, 1, -ty)
-)
+h, w = img.shape
 
-plt.subplot(1, 2, 1)
-plt.imshow(img)
-plt.title("Original")
-plt.subplot(1, 2, 2)
-plt.imshow(translated)
-plt.title("Translated")
-plt.tight_layout()
+M = np.float32([[1, 0, 50],
+                [0, 1, 30]])
+
+result = cv2.warpAffine(img, M, (w, h))
+plt.imshow(result, cmap='gray')
 plt.show()

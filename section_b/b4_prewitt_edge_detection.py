@@ -1,38 +1,20 @@
-# B4. Prewitt Edge Detection
-# Aim: Detect edges using uniform-weight Prewitt kernels.
-# Requirements: pillow, numpy, matplotlib (no OpenCV or SciPy)
-# Place image.jpg in the current working directory.
+"""B4. Prewitt edge detection"""
 
-from PIL import Image
+import cv2
 import numpy as np
 import matplotlib.pyplot as plt
 
-img = Image.open("image.jpg").convert("L")
-a = np.array(img, dtype=float)
+img = cv2.imread('image.jpg', 0)
+if img is None:
+    raise FileNotFoundError('Check the path to image.jpg or supply a readable photo.')
 
-kx = np.array([[-1, 0, 1],
-               [-1, 0, 1],
-               [-1, 0, 1]])
-ky = np.array([[-1, -1, -1],
-               [ 0, 0, 0],
-               [ 1, 1, 1]])
+k = np.float32([[-1, 0, 1],
+                [-1, 0, 1],
+                [-1, 0, 1]])
 
-h, w = a.shape
-output = np.zeros((h, w))
-p = np.pad(a, 1, mode="edge")
+gx = cv2.filter2D(img, cv2.CV_32F, k)
+gy = cv2.filter2D(img, cv2.CV_32F, k.T)
 
-for i in range(h):
-    for j in range(w):
-        region = p[i:i+3, j:j+3]
-        gx = np.sum(region * kx)
-        gy = np.sum(region * ky)
-        output[i, j] = np.sqrt(gx**2 + gy**2)
-
-plt.subplot(1, 2, 1)
-plt.imshow(a, cmap="gray")
-plt.title("Original")
-plt.subplot(1, 2, 2)
-plt.imshow(output, cmap="gray")
-plt.title("Prewitt")
-plt.tight_layout()
+edge = cv2.magnitude(gx, gy)
+plt.imshow(edge, cmap='gray')
 plt.show()

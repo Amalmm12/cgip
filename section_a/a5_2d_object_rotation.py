@@ -1,25 +1,22 @@
-# A5. 2D Object Rotation
-# Aim: Rotate a triangle about the origin by a user-specified angle.
-# Requirements: matplotlib (no OpenCV or SciPy)
+"""A5. 2D rotation"""
 
+import numpy as np
 import matplotlib.pyplot as plt
-import math
 
-x = [1, 4, 2, 1]
-y = [1, 1, 3, 1]
-angle = float(input("Enter rotation angle: "))
-t = math.radians(angle)
-xp = []
-yp = []
+# Repeat the first point to close the triangle.
+x = np.array([1, 4, 2, 1])
+y = np.array([1, 1, 3, 1])
 
-for i in range(len(x)):
-    xp.append(x[i]*math.cos(t) - y[i]*math.sin(t))
-    yp.append(x[i]*math.sin(t) + y[i]*math.cos(t))
+angle = float(input('Angle in degrees: '))
+a = np.radians(angle)
+c = np.cos(a)
+s = np.sin(a)
+x1 = x*c - y*s
+y1 = x*s + y*c
 
-plt.plot(x, y, 'bo-', label="Original")
-plt.plot(xp, yp, 'ro-', label="Rotated")
-plt.title("2D Rotation")
+plt.plot(x, y, 'b--', label='Original')
+plt.plot(x1, y1, 'ro-', label='Transformed')
 plt.legend()
-plt.grid()
-plt.axis("equal")
+
+plt.axis('equal')
 plt.show()

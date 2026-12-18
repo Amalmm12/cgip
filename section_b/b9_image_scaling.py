@@ -1,28 +1,14 @@
-# B9. Image Scaling
-# Aim: Resize an image using horizontal and vertical scale factors.
-# Requirements: pillow, numpy, matplotlib (no OpenCV or SciPy)
-# Place image.jpg in the current working directory.
+"""B9. Scaling"""
 
-from PIL import Image
+import cv2
 import matplotlib.pyplot as plt
 
-img = Image.open("image.jpg").convert("RGB")
-w, h = img.size
-sx = float(input("Enter scaling x: "))
-sy = float(input("Enter scaling y: "))
+img = cv2.imread('image.jpg', 0)
+if img is None:
+    raise FileNotFoundError('Check the path to image.jpg or supply a readable photo.')
 
-new_w = max(1, int(w * sx))
-new_h = max(1, int(h * sy))
-scaled = img.resize((new_w, new_h))
+result = cv2.resize(img, None, fx=0.5, fy=0.5)
 
-print("Original size:", img.size)
-print("Scaled size:", scaled.size)
-
-plt.subplot(1, 2, 1)
-plt.imshow(img)
-plt.title("Original")
-plt.subplot(1, 2, 2)
-plt.imshow(scaled)
-plt.title("Scaled")
-plt.tight_layout()
+print(img.shape, result.shape)
+plt.imshow(result, cmap='gray')
 plt.show()

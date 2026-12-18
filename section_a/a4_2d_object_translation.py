@@ -1,24 +1,20 @@
-# A4. 2D Object Translation
-# Aim: Translate a triangle horizontally and vertically.
-# Requirements: matplotlib (no OpenCV or SciPy)
+"""A4. 2D translation"""
 
+import numpy as np
 import matplotlib.pyplot as plt
 
-x = [1, 4, 2, 1]
-y = [1, 1, 3, 1]
-tx = int(input("Enter tx: "))
-ty = int(input("Enter ty: "))
-xp = []
-yp = []
+# Repeat the first point to close the triangle.
+x = np.array([1, 4, 2, 1])
+y = np.array([1, 1, 3, 1])
 
-for i in range(len(x)):
-    xp.append(x[i] + tx)
-    yp.append(y[i] + ty)
+tx = float(input('Move along x: '))
+ty = float(input('Move along y: '))
+x1 = x + tx
+y1 = y + ty
 
-plt.plot(x, y, 'bo-', label="Original")
-plt.plot(xp, yp, 'ro-', label="Translated")
-plt.title("2D Translation")
+plt.plot(x, y, 'b--', label='Original')
+plt.plot(x1, y1, 'ro-', label='Transformed')
 plt.legend()
-plt.grid()
-plt.axis("equal")
+
+plt.axis('equal')
 plt.show()

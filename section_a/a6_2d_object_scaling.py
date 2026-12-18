@@ -1,24 +1,20 @@
-# A6. 2D Object Scaling
-# Aim: Change the width and height of a triangle using scaling factors.
-# Requirements: matplotlib (no OpenCV or SciPy)
+"""A6. 2D scaling"""
 
+import numpy as np
 import matplotlib.pyplot as plt
 
-x = [1, 4, 2, 1]
-y = [1, 1, 3, 1]
-sx = float(input("Enter scaling x: "))
-sy = float(input("Enter scaling y: "))
-xp = []
-yp = []
+# Repeat the first point to close the triangle.
+x = np.array([1, 4, 2, 1])
+y = np.array([1, 1, 3, 1])
 
-for i in range(len(x)):
-    xp.append(x[i] * sx)
-    yp.append(y[i] * sy)
+sx = float(input('Scale along x: '))
+sy = float(input('Scale along y: '))
+x1 = x * sx
+y1 = y * sy
 
-plt.plot(x, y, 'bo-', label="Original")
-plt.plot(xp, yp, 'ro-', label="Scaled")
-plt.title("2D Scaling")
+plt.plot(x, y, 'b--', label='Original')
+plt.plot(x1, y1, 'ro-', label='Transformed')
 plt.legend()
-plt.grid()
-plt.axis("equal")
+
+plt.axis('equal')
 plt.show()

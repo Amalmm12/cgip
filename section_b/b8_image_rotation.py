@@ -1,20 +1,16 @@
-# B8. Image Rotation
-# Aim: Rotate an image about its centre by a selected angle.
-# Requirements: pillow, numpy, matplotlib (no OpenCV or SciPy)
-# Place image.jpg in the current working directory.
+"""B8. Rotation"""
 
-from PIL import Image
+import cv2
 import matplotlib.pyplot as plt
 
-img = Image.open("image.jpg").convert("RGB")
-angle = float(input("Enter angle: "))
-rotated = img.rotate(angle, expand=True)
+img = cv2.imread('image.jpg', 0)
+if img is None:
+    raise FileNotFoundError('Check the path to image.jpg or supply a readable photo.')
 
-plt.subplot(1, 2, 1)
-plt.imshow(img)
-plt.title("Original")
-plt.subplot(1, 2, 2)
-plt.imshow(rotated)
-plt.title("Rotated")
-plt.tight_layout()
+h, w = img.shape
+
+M = cv2.getRotationMatrix2D((w/2, h/2), 45, 1)
+result = cv2.warpAffine(img, M, (w, h))
+
+plt.imshow(result, cmap='gray')
 plt.show()
